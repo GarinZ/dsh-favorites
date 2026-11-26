@@ -1,0 +1,18 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dsh-favorites-star" x1="18" y1="5.6" x2="18" y2="22.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD37A"/>
+      <stop offset="1" stop-color="#F0A020"/>
+    </linearGradient>
+    <linearGradient id="dsh-favorites-tray" x1="8" y1="24.5" x2="28" y2="30.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FC2FF"/>
+      <stop offset="1" stop-color="#5B76D8"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 5.6l3.25 6.59 7.27 1.06-5.26 5.13 1.24 7.24L18 22.2l-6.5 3.42 1.24-7.24-5.26-5.13 7.27-1.06L18 5.6z"
+    fill="url(#dsh-favorites-star)" stroke="#E4A12F" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M8 24.5v4a2.3 2.3 0 0 0 2.3 2.3h15.4a2.3 2.3 0 0 0 2.3-2.3v-4"
+    stroke="url(#dsh-favorites-tray)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 24.5h5.4l1.5 2.5h6.2l1.5-2.5H28"
+    stroke="url(#dsh-favorites-tray)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

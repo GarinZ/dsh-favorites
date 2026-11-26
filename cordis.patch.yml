@@ -1,0 +1,5 @@
+# 只插入本插件，不替换/关闭任何内置插件。
+- insert:
+    - id: '@garinz/dsh-favorites'
+      name: '@garinz/dsh-favorites'
+      config: {}
