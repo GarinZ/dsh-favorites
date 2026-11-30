@@ -359,8 +359,15 @@ async function removeFavorite(body) {
 }
 
 function route(handler) {
-  return async (req, res) => {
+  return async (req, res, peer) => {
     try {
+      // DSH >= 0.2.3 authenticates every webServer route by default and passes
+      // the admitted Peer as the last handler argument. Check the principal as
+      // well, so the routes stay owner-only even if a host or future release
+      // ever relaxes the route policy.
+      if (!peer || peer.principal?.kind !== 'owner') {
+        throw httpError(403, '仅允许本机所有者访问收藏夹')
+      }
       const data = await handler(req, res)
       json(res, 200, data)
     } catch (error) {
@@ -375,6 +382,7 @@ export function apply(ctx) {
   const routes = [
     {
       kind: 'exact',
+      auth: 'required',
       path: '/api/favorites/list',
       handler: route(async () => {
         const db = await loadDb()
@@ -383,21 +391,25 @@ export function apply(ctx) {
     },
     {
       kind: 'exact',
+      auth: 'required',
       path: '/api/favorites/add',
       handler: route(async req => buildFavorite(ctx, await readJsonBody(req))),
     },
     {
       kind: 'exact',
+      auth: 'required',
       path: '/api/favorites/update',
       handler: route(async req => updateFavorite(await readJsonBody(req))),
     },
     {
       kind: 'exact',
+      auth: 'required',
       path: '/api/favorites/remove',
       handler: route(async req => removeFavorite(await readJsonBody(req))),
     },
     {
       kind: 'exact',
+      auth: 'required',
       path: '/api/favorites/health',
       handler: route(async () => {
         const db = await loadDb()

@@ -35,7 +35,7 @@
 
 ## 安装
 
-要求 DSH `>=0.2.2-0 <0.3.0`，Node `>=22.15`。
+要求 DSH `>=0.2.3-alpha.2 <0.3.0`，Node `>=22.15`。
 
 从 npm 安装：
 
@@ -72,7 +72,8 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-favorites
 | --- | --- |
 | DSH 0.2.3-alpha.2 · macOS Desktop | 已测试（2026-11-26）：星标、划选、全局页、搜索、筛选、归档、删除、跳回 |
 | DSH 0.2.3-alpha.2 · Web profile（隔离 DSH_HOME） | 已测试（2026-11-26）：同一套功能 |
-| DSH 0.2.2 系列 | 声明兼容，未实测 |
+| DSH 0.2.3-alpha.3 | 声明兼容，未实测 |
+| DSH 0.2.2 及更早 | 不支持：没有 WebServer 路由鉴权 |
 | Windows / Linux | 未实测 |
 
 跳回原消息依赖 DSH 的客户端 DOM 锚点（`data-chat-turn`、`data-chat-flow-kind`、`[data-conversation-scroll]`）。这些不是公开 API，DSH 升级后需要回归测试；找不到目标时会退回“只打开会话”。
@@ -88,6 +89,12 @@ $DSH_HOME/storages/dsh-favorites/items.json
 每条收藏包含会话 id、消息 id、轮次、seq、项目路径、会话标题、正文、标签、备注、归档状态和时间。数据不上传，不写入会话事件，也不会发给模型。
 
 删除插件不会自动删除这个文件；确认不再需要时可以手动删除。
+
+## 安全
+
+- `/api/favorites/*` 的 5 条路由都显式声明 `auth: 'required'`，并只接受 `peer.principal.kind === 'owner'` 的本机所有者；未登录请求由 DSH 返回 401，非所有者请求返回 403。
+- 这依赖 DSH 0.2.3 起的 WebServer 路由鉴权和 Host/Origin 校验。`engines.dsh` 从 `0.2.3-alpha.2` 开始，旧版本不会加载插件。
+- 收藏只落在本机 JSON，不上传、不写入会话事件、不进入模型上下文。
 
 ## 实现方式
 

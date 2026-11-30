@@ -35,7 +35,7 @@ It is built for the things you only need to ask once but keep forgetting: projec
 
 ## Install
 
-Requires DSH `>=0.2.2-0 <0.3.0` and Node `>=22.15`.
+Requires DSH `>=0.2.3-alpha.2 <0.3.0` and Node `>=22.15`.
 
 From npm:
 
@@ -72,7 +72,8 @@ After installing, **quit and reopen DSH completely** so both the host and browse
 | --- | --- |
 | DSH 0.2.3-alpha.2 · macOS Desktop | Tested 2026-11-26: star, selection, global page, search, filters, archive, delete, jump back |
 | DSH 0.2.3-alpha.2 · Web profile (isolated DSH_HOME) | Tested 2026-11-26: same feature set |
-| DSH 0.2.2.x | Declared compatible, not tested |
+| DSH 0.2.3-alpha.3 | Declared compatible, not tested |
+| DSH 0.2.2 and earlier | Not supported: no WebServer route authentication |
 | Windows / Linux | Not tested |
 
 Jumping back relies on DSH client DOM anchors (`data-chat-turn`, `data-chat-flow-kind`, `[data-conversation-scroll]`). They are not a public API, so re-test after DSH upgrades. When the target cannot be found, it falls back to opening the session only.
@@ -88,6 +89,12 @@ $DSH_HOME/storages/dsh-favorites/items.json
 Each item records the session id, message id, turn, seq, project path, session title, body, tags, note, archive state and timestamps. Nothing is uploaded, written into session events, or sent to a model.
 
 Removing the plugin does not delete this file; delete it manually if you no longer need it.
+
+## Security
+
+- All five `/api/favorites/*` routes declare `auth: 'required'` and accept only the local owner Peer (`peer.principal.kind === 'owner'`). DSH rejects unauthenticated requests with 401 and other principals with 403.
+- This relies on DSH 0.2.3 WebServer route authentication and its Host/Origin checks. `engines.dsh` starts at `0.2.3-alpha.2`; older hosts refuse to load the plugin.
+- Favorites stay in a local JSON file: no upload, no session events, no model context.
 
 ## How it works
 

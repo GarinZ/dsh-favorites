@@ -1,6 +1,6 @@
 {
   "name": "@garinz/dsh-favorites",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "icon.svg",
   "description": "收藏夹：把 DSH 对话里的最终回答或划选片段收进一个可搜索、可分组、可跳回原会话的全局收藏页。",
   "type": "module",
@@ -43,7 +43,7 @@
   },
   "engines": {
     "node": ">=22.15",
-    "dsh": ">=0.2.2-0 <0.3.0"
+    "dsh": ">=0.2.3-alpha.2 <0.3.0"
   },
   "keywords": [
     "dsh",
