@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({id:"@garinz/dsh-favorites",factory:require=>{var module={exports:{}};var exports=module.exports;
-;try{console.info('[dsh-favorites] build 2026-11-30T04:58:22.063Z')}catch(e){}
+;try{console.info('[dsh-favorites] build 2026-11-30T04:48:30.874Z')}catch(e){}
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
